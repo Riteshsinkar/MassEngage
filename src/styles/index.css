@@ -64,3 +64,13 @@ label.inline{display:flex;flex-direction:row;align-items:center;gap:6px}
  .header .actions{width:100%;justify-content:flex-start}.pager{justify-content:center}.pager .muted{margin-right:0;width:100%;text-align:center}
 }
 @media (max-width:420px){.cards{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.formgrid{grid-template-columns:1fr}}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.column{background:#eaeff3;border-radius:10px;padding:10px;display:grid;gap:8px;min-height:140px;align-content:start}
+.column.over{outline:2px dashed #14636b}.column h4{margin:0 0 4px}
+.lcard{background:#fff;border:1px solid #dce3ea;border-radius:8px;padding:10px;display:grid;gap:4px;cursor:grab}
+.lcard select{margin-top:4px;padding:4px 6px;font-size:13px}.small{font-size:13px}
+.bell{position:relative}.count{position:absolute;top:-2px;right:-2px;background:#a12525;color:#fff;border-radius:99px;font-size:11px;min-width:16px;padding:0 4px;line-height:16px}
+.bellscrim{position:fixed;inset:0;z-index:40}
+.bellmenu{position:absolute;right:0;top:36px;width:300px;max-width:85vw;background:#fff;border:1px solid #dce3ea;border-radius:10px;padding:12px;display:grid;gap:8px;z-index:41;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.bellmenu a{display:grid;gap:2px;text-decoration:none;color:inherit;padding:6px;border-radius:6px}.bellmenu a:hover{background:#f3f6f8}.bellmenu p{margin:0}
+button.mini{padding:2px 8px;font-size:12px}

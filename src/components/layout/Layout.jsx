@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, BarChart3, Bell, LayoutDashboard, LogOut, Megaphone, Menu, Search, Settings, Users } from 'lucide-react';
+import { Activity, BarChart3, LayoutDashboard, LayoutGrid, LogOut, Megaphone, Menu, Search, Settings, Users } from 'lucide-react';
+import NotificationsBell from './NotificationsBell';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../services/supabase';
 import { fetchProfile } from '../../services/dashboardService';
@@ -8,6 +9,7 @@ import { fetchProfile } from '../../services/dashboardService';
 const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/leads', label: 'Leads', icon: Users },
+  { to: '/pipeline', label: 'Pipeline', icon: LayoutGrid },
   { to: '/campaigns', label: 'Campaigns', icon: Megaphone },
   { to: '/activities', label: 'Activities', icon: Activity },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
@@ -59,7 +61,7 @@ export default function Layout() {
             <Search size={16} />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search leads" aria-label="Search leads" />
           </form>
-          <button className="icon" aria-label="Notifications"><Bell size={20} /></button>
+          <NotificationsBell />
           <div className="user"><span className="avatar">{displayName[0].toUpperCase()}</span><span className="uname">{displayName}</span></div>
         </header>
         <div className="content"><Outlet /></div>

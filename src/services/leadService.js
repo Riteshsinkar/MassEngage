@@ -84,3 +84,9 @@ export function downloadCsv(text, name) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+export async function listPipelineLeads() {
+  const { data, error } = await supabase.from('leads').select('id, first_name, last_name, company, status, campaign_id, campaigns(name)').order('updated_at', { ascending: false }).limit(1000);
+  if (error) throw error;
+  return data;
+}

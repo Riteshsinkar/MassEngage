@@ -7,6 +7,6 @@ import './styles/index.css';
 
 createRoot(document.getElementById('root')).render(
   supabase
-    ? <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}><AuthProvider><App /></AuthProvider></BrowserRouter>
+    ? <BrowserRouter><AuthProvider><App /></AuthProvider></BrowserRouter>
     : <p className="card">Add your Supabase URL and key to .env, then restart the dev server.</p>
 );

@@ -18,8 +18,8 @@ export default function AuthPage({ mode }) {
     try {
       const actions = {
         login: () => supabase.auth.signInWithPassword({ email, password }),
-        register: () => supabase.auth.signUp({ email, password, options: { data: { full_name: name.trim() }, emailRedirectTo: window.location.origin + import.meta.env.BASE_URL } }),
-        forgot: () => supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}reset-password` }),
+        register: () => supabase.auth.signUp({ email, password, options: { data: { full_name: name.trim() }, emailRedirectTo: window.location.origin } }),
+        forgot: () => supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` }),
         reset: () => supabase.auth.updateUser({ password }),
       };
       const { data, error } = await actions[mode]();
