@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Download, Pencil, Plus, Trash2 } from 'lucide-react';
 import LeadForm from '../components/leads/LeadForm';
+import Skeleton from '../components/common/Skeleton';
 import Modal from '../components/common/Modal';
 import { SORTS, SOURCES, STATUSES, deleteLead, downloadCsv, leadsToCsv, listAllLeads, listCampaignOptions, listLeads, saveLead, updateStatus } from '../services/leadService';
 
@@ -50,7 +51,7 @@ export default function Leads() {
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="panel">
-        {loading ? <p className="muted">Loading leads…</p> : data.rows.length === 0 ? <p className="muted">No leads match. Add a lead or clear the filters.</p> : (
+        {loading ? <Skeleton rows={6} /> : data.rows.length === 0 ? <p className="muted">No leads match. Add a lead or clear the filters.</p> : (
           <div className="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Company</th><th>Campaign</th><th>Source</th><th>Status</th><th>Created</th><th /></tr></thead><tbody>
             {data.rows.map((l) => (
               <tr key={l.id}>

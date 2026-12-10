@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import CountUp from '../components/common/CountUp';
+import { DashboardSkeleton } from '../components/common/Skeleton';
 import { fetchDashboardData } from '../services/dashboardService';
 
 const STATUSES = ['New', 'Contacted', 'Qualified', 'Proposal', 'Converted', 'Lost'];
@@ -45,14 +47,14 @@ export default function Dashboard() {
   }, [data]);
 
   if (error) return <p className="error" role="alert">Could not load the dashboard: {error}</p>;
-  if (!data) return <p className="muted">Loading dashboard…</p>;
+  if (!data) return <DashboardSkeleton />;
 
   const empty = data.leads.length === 0;
   return (
     <div className="stack">
       {empty && <p className="notice">No leads yet. They will appear here once you add some in the Leads page (next phase).</p>}
       <div className="cards">
-        {stats.cards.map(([label, value]) => <div className="panel stat" key={label}><span className="muted">{label}</span><strong>{value}</strong></div>)}
+        {stats.cards.map(([label, value], i) => <div className={`panel stat s${i}`} key={label}><span className="muted">{label}</span><strong><CountUp value={value} /></strong></div>)}
       </div>
       <div className="grid2">
         <div className="panel"><h3>Lead growth (6 months)</h3>

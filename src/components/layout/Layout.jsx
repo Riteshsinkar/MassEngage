@@ -64,7 +64,7 @@ export default function Layout() {
           <NotificationsBell />
           <div className="user"><span className="avatar">{displayName[0].toUpperCase()}</span><span className="uname">{displayName}</span></div>
         </header>
-        <div className="content"><Outlet /></div>
+        <div className="content" key={pathname}><Outlet /></div>
       </div>
     </div>
   );
